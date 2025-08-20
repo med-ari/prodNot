@@ -1,0 +1,1174 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dominando el Álgebra: Productos Notables, Factorización y Aplicaciones</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <script>
+      MathJax = {
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          displayMath: [['$$', '$$'], ['\\[', '\\]']],
+          processEscapes: true
+        },
+        svg: {
+          fontCache: 'global'
+        },
+        chtml: {
+          displayAlign: 'left'
+        }
+      };
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+    
+    <style>
+        :root {
+            --primary-color: #4f46e5; --primary-dark: #4338ca; --primary-light: #eef2ff;
+            --secondary-color: #64748b; --success-color: #10b981; --success-light: #ecfdf5;
+            --danger-color: #ef4444; --danger-light: #fef2f2; --warning-color: #f59e0b;
+            --light-bg: #f1f5f9; --border-color: #cbd5e1; --text-color: #1e293b;
+            --white: #ffffff; --progress-color-start: #4f46e5; --progress-color-end: #10b981;
+        }
+        @keyframes moveGradient { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        body {
+            font-family: 'Inter', sans-serif; display: flex; justify-content: center;
+            align-items: flex-start; min-height: 100vh;
+            background: linear-gradient(-45deg, #6d28d9, #4f46e5, #d946ef, #10b981);
+            background-size: 400% 400%; animation: moveGradient 20s ease infinite;
+            margin: 0; padding: 2em 1em;
+        }
+        .main-wrapper { width: 100%; max-width: 900px; position: relative; }
+        .card { background: var(--white); padding: 2.5em; border-radius: 16px; box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15); animation: fadeIn 0.5s ease-out; }
+        .hidden { display: none; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideDownFade { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+        #category-selection-screen h2 { font-size: 2em; color: var(--primary-color); text-align: center; margin-top: 0; margin-bottom: 0.5em; }
+        #category-selection-screen .subtitle { text-align: center; color: var(--secondary-color); margin-bottom: 2em; font-size: 1.1em; max-width: 600px; margin-left: auto; margin-right: auto; line-height: 1.6; }
+        #category-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5em; margin-bottom: 2.5em; }
+        .category-item { background-color: var(--white); border: 2px solid var(--border-color); border-radius: 12px; padding: 1.5em; cursor: pointer; transition: all 0.3s ease; position: relative; overflow: hidden; }
+        .category-item:hover:not(.completed) { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(79,70,229,0.1); border-color: var(--primary-color); }
+        .category-item h3 { margin: 0 0 0.5em 0; color: var(--primary-dark); font-size: 1.25em; }
+        .category-item p { margin: 0; color: var(--secondary-color); font-size: 0.95em; line-height: 1.5; }
+        .category-item.completed { border-color: var(--success-color); background-color: var(--success-light); cursor: default; }
+        .category-item.completed:hover { transform: none; box-shadow: none; }
+        .category-item.completed::before { content: '✔'; font-weight: bold; position: absolute; top: 1em; right: 1.2em; color: var(--success-color); font-size: 1.5em; }
+        .category-item .progress-info { margin-top: 1em; font-weight: bold; color: var(--success-color); }
+        #overall-progress-container { margin-top: 2em; text-align: center; border-top: 1px solid var(--border-color); padding-top: 2em;}
+        #overall-progress-container h3 { margin: 0 0 0.5em 0; color: var(--text-color); }
+        #overall-score { font-size: 1.2em; color: var(--secondary-color); }
+        #show-final-results-btn { padding: 12px 30px; font-size: 1em; font-weight: bold; color: var(--white); background-color: var(--success-color); border: none; border-radius: 10px; cursor: pointer; transition: all 0.3s; margin-top: 1em; }
+        #show-final-results-btn:hover { background-color: #059669; }
+
+        /* --- New Summary Card Styles --- */
+        #summary-container h2 { font-size: 1.8em; margin-top: 0; margin-bottom: 0.2em; color: var(--primary-color); }
+        #summary-container .subtitle { color: var(--secondary-color); margin-top: 0; margin-bottom: 2em; }
+        .summary-section { margin-bottom: 2.5em; }
+        .summary-section h3 { font-size: 1.2em; font-weight: 700; color: var(--text-color); margin-bottom: 1em; padding-bottom: 0.5em; border-bottom: 2px solid var(--primary-light); display: flex; align-items: center; gap: 0.75em; }
+        .summary-key-concepts { line-height: 1.7; color: #374151; }
+        .summary-key-concepts p, .summary-key-concepts ul, .summary-key-concepts ol { margin-bottom: 1em; }
+        .summary-key-concepts ul, .summary-key-concepts ol { padding-left: 20px; }
+        .summary-key-concepts strong { color: var(--primary-dark); }
+        .summary-key-concepts mjx-container[display="true"] { background-color: rgba(79, 70, 229, 0.05); padding: 1em; border-radius: 8px; margin: 1em 0; }
+        .summary-tips-list { list-style: none; padding: 0; }
+        .summary-tips-list li { display: flex; align-items: flex-start; gap: 1em; margin-bottom: 1em; background-color: var(--primary-light); padding: 1em; border-radius: 8px; }
+        .summary-tips-list li::before { content: '💡'; font-size: 1.2em; line-height: 1.5; }
+        #summary-continue-btn { padding: 12px 30px; font-size: 1em; font-weight: bold; color: var(--white); background-color: var(--primary-color); border: none; border-radius: 10px; cursor: pointer; transition: all 0.2s; display: block; width: 100%; }
+        #summary-continue-btn:hover { background-color: var(--primary-dark); transform: scale(1.02); }
+
+        /* --- Main Quiz & Final Screen Styles --- */
+        #quiz-header-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5em; }
+        #problem-header { color: var(--text-color); font-weight: 600; font-size: 1.1em; }
+        #score-counter { color: var(--success-color); font-weight: 600; font-size: 1em; background-color: var(--success-light); padding: 5px 10px; border-radius: 8px; }
+        #progress-container { width: 100%; background-color: #e2e8f0; border-radius: 10px; margin-bottom: 1.5em; height: 12px; overflow: hidden; }
+        #progress-bar { width: 0%; height: 100%; background: linear-gradient(90deg, var(--progress-color-start), var(--progress-color-end)); border-radius: 10px; transition: width 0.6s cubic-bezier(0.4, 0.0, 0.2, 1); }
+        #question-container { font-size: 1.15em; line-height: 1.7; margin: 1em 0; color: var(--text-color); text-align: justify; }
+        #question-container table { width: 100%; border-collapse: collapse; margin: 1em 0; }
+        #question-container th, #question-container td { border: 1px solid var(--border-color); padding: 12px; text-align: center; }
+        #question-container th { background-color: var(--light-bg); font-weight: 600; }
+        #graph-container, .option-graph-canvas-container { width: 100%; max-width: 450px; margin: 1.5em auto; border-radius: 8px; overflow: hidden; }
+        #graph-container svg, .option-graph-canvas-container svg {max-width: 100%; height: auto; display: block; margin: 0 auto; background: white; padding: 10px; border-radius: 8px; border: 1px solid var(--border-color);}
+        #options-container { margin-top: 1.5em; display: flex; flex-direction: column; gap: 0.75em; }
+        .option-button { display: flex; align-items: center; gap: 1em; width: 100%; padding: 14px 18px; font-size: 1.05em; text-align: left; background-color: var(--white); border: 2px solid var(--border-color); border-radius: 12px; cursor: pointer; transition: all 0.2s ease-in-out; }
+        .option-button:hover:not(.disabled) { border-color: var(--primary-color); transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .option-button .label { font-weight: bold; color: var(--primary-color); }
+        .option-button .value { flex-grow: 1; }
+        .option-button.correct { border-color: var(--success-color); background-color: var(--success-light); }
+        .option-button.correct .label { color: var(--success-color); }
+        .option-button.incorrect { border-color: var(--danger-color); background-color: var(--danger-light); }
+        .option-button.incorrect .label { color: var(--danger-color); }
+        .option-button.disabled { cursor: not-allowed; }
+        .options-grid-with-graphs { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; }
+        .option-block-graph { padding: 1em; border: 2px solid var(--border-color); border-radius: 12px; cursor: pointer; transition: all 0.2s ease-in-out; background-color: var(--white); }
+        .option-block-graph:hover:not(.disabled) { border-color: var(--primary-color); transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .option-block-graph.correct { border-color: var(--success-color)!important; background-color: var(--success-light); }
+        .option-block-graph.incorrect { border-color: var(--danger-color)!important; background-color: var(--danger-light); }
+        .option-block-graph .label { font-size: 1.2em; font-weight: bold; margin-bottom: 0.5em; color: var(--primary-color); }
+        #feedback-container { margin-top: 1.5em; padding: 1.2em; border-radius: 12px; display: none; animation: slideDownFade 0.4s ease-out; line-height: 1.7; text-align: justify; }
+        #feedback-container.correct { background-color: var(--success-light); border-left: 5px solid var(--success-color); }
+        #feedback-container.incorrect { background-color: var(--danger-light); border-left: 5px solid var(--danger-color); }
+        #feedback-title { display: flex; align-items: center; font-size: 1.2em; font-weight: 700; margin-bottom: 0.5em; }
+        #feedback-title svg { width: 24px; height: 24px; margin-right: 8px; }
+        #feedback-container.correct #feedback-title { color: var(--success-color); }
+        #feedback-container.incorrect #feedback-title { color: var(--danger-color); }
+        #navigation-container { display: flex; justify-content: flex-end; margin-top: 2em; }
+        #next-button, .nav-btn { padding: 12px 30px; font-size: 1em; font-weight: bold; color: var(--white); background-color: var(--primary-color); border: none; border-radius: 10px; cursor: pointer; transition: all 0.3s; }
+        #next-button { visibility: hidden; opacity: 0; }
+        #next-button.visible { visibility: visible; opacity: 1; }
+        #next-button:hover, .nav-btn:hover { background-color: var(--primary-dark); }
+        #final-screen { text-align: center; animation: fadeIn 0.5s ease-out; }
+        #final-screen h2 { font-size: 2.2em; color: var(--primary-color); font-weight: 700; }
+        #final-screen p { font-size: 1.2em; }
+        .highlight { color: var(--primary-color); font-weight: 700; }
+        @media (max-width: 680px) { .options-grid-with-graphs { grid-template-columns: 1fr; } #category-list { grid-template-columns: 1fr; }}
+    </style>
+</head>
+<body>
+    <div class="main-wrapper">
+        <div id="category-selection-screen" class="card">
+            <h2>Dominando el Álgebra: Productos Notables, Factorización y Aplicaciones</h2>
+            <p class="subtitle">Selecciona un tema para comenzar. Cada sección se enfoca en una habilidad clave. ¡Completa todas las secciones para demostrar tu maestría!</p>
+            <ul id="category-list"></ul>
+            <div id="overall-progress-container" class="hidden">
+                <h3>Progreso General</h3>
+                <p id="overall-score"></p>
+                <button id="show-final-results-btn" class="nav-btn hidden">Ver Resumen Final</button>
+            </div>
+        </div>
+
+        <div id="quiz-wrapper" class="hidden">
+            <div id="summary-container" class="card hidden">
+                <h2 id="summary-title"></h2>
+                <p class="subtitle">Prepárate para la siguiente sección.</p>
+
+                <div class="summary-section">
+                    <h3>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-book-open" style="color: var(--primary-dark);"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                      Conceptos Clave y Fórmulas
+                    </h3>
+                    <div id="summary-key-concepts" class="summary-key-concepts"></div>
+                </div>
+                
+                <div class="summary-section">
+                    <h3>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-zap" style="color: var(--warning-color);"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                      Consejos para esta Sección
+                    </h3>
+                    <ul id="summary-tips-list" class="summary-tips-list"></ul>
+                </div>
+                
+                <button id="summary-continue-btn">Comenzar Problemas</button>
+            </div>
+
+            <div id="quiz-container" class="hidden card">
+                <div id="progress-container"><div id="progress-bar"></div></div>
+                <div id="quiz-header-bar">
+                    <div id="problem-header"></div>
+                    <div id="score-counter"></div>
+                </div>
+                <div id="question-container"></div>
+                <div id="graph-container"></div>
+                <div id="options-container"></div>
+                <div id="feedback-container"></div>
+                <div id="navigation-container"><button id="next-button">Siguiente →</button></div>
+            </div>
+
+            <div id="final-screen" class="hidden card">
+                <h2 id="final-title"></h2>
+                <p id="final-message"></p>
+                <p id="final-score" style="font-size: 2.5em; font-weight: bold; margin: 0.5em 0;"></p>
+                <p id="final-percentage" style="font-size: 1.5em;"></p>
+                <button id="back-to-menu-btn" class="nav-btn">Volver al Menú</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    function renderMath() {
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        setTimeout(() => window.MathJax.typesetPromise(), 0);
+      }
+    }
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        const icons = {
+            check: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>`,
+            x: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`
+        };
+        const summaries = {
+  "ai-cat-1754865492583-0": {
+    "title": "Lenguaje Algebraico y Evaluación de Expresiones",
+    "key_concepts_html": "<p>Esta sección se enfoca en traducir situaciones del lenguaje común a <strong>expresiones algebraicas</strong> y en la correcta <strong>evaluación numérica</strong> de las mismas.</p><ul><li>Recuerda las definiciones: <ul><li>El <strong>antecesor</strong> de \\(k\\) es \\(k-1\\).</li><li>El <strong>sucesor</strong> de \\(k\\) es \\(k+1\\).</li><li>El <strong>opuesto aditivo</strong> de \\(k\\) es \\(-k\\).</li></ul></li><li>Presta atención a las propiedades de los exponentes, especialmente cómo afectan a los signos negativos: \\( (y-x)^n = (-1)^n (x-y)^n \\).</li><li>Para evaluar expresiones, sustituye los valores dados cuidadosamente.</li></ul>",
+    "tips": [
+      "Presta atención a los detalles en los enunciados y diagramas.",
+      "Recuerda revisar las fórmulas y conceptos clave relacionados antes de empezar.",
+      "Usa la explicación para entender tus errores y reforzar tu aprendizaje.",
+      "¡Mucha suerte en esta sección!"
+    ]
+  },
+  "ai-cat-1754865492583-1": {
+    "title": "Productos Notables y Expansión",
+    "key_concepts_html": "<p>Esta categoría evalúa tu habilidad para reconocer y aplicar los <strong>productos notables</strong>, que son multiplicaciones algebraicas recurrentes con patrones específicos. Dominarlos agiliza la resolución de problemas y la simplificación de expresiones.</p><strong>Fórmulas Clave:</strong><ul><li><strong>Cuadrado de Binomio:</strong> \\( (a \\pm b)^2 = a^2 \\pm 2ab + b^2 \\)</li><li><strong>Suma por Diferencia:</strong> \\( (a + b)(a - b) = a^2 - b^2 \\)</li><li><strong>Cubo de Binomio:</strong> \\( (a \\pm b)^3 = a^3 \\pm 3a^2b + 3ab^2 \\pm b^3 \\)</li><li><strong>Producto de Binomios con Término Común:</strong> \\( (x + a)(x + b) = x^2 + (a+b)x + ab \\)</li></ul><p>Practica la expansión cuidadosa de expresiones combinadas y la identificación de identidades algebraicas.</p>",
+    "tips": [
+      "Presta atención a los detalles en los enunciados y diagramas.",
+      "Recuerda revisar las fórmulas y conceptos clave relacionados antes de empezar.",
+      "Usa la explicación para entender tus errores y reforzar tu aprendizaje.",
+      "¡Mucha suerte en esta sección!"
+    ]
+  },
+  "ai-cat-1754865492583-2": {
+    "title": "Factorización de Expresiones Algebraicas",
+    "key_concepts_html": "<p>La <strong>factorización</strong> es el proceso inverso a la multiplicación de expresiones. Implica descomponer una expresión en un producto de factores más simples. Es fundamental para simplificar fracciones y resolver ecuaciones.</p><strong>Técnicas de Factorización:</strong><ul><li><strong>Factor Común:</strong> Extraer el factor común a todos los términos. Por ejemplo, \\( ax + ay = a(x + y) \\).</li><li><strong>Trinomio Cuadrado Perfecto:</strong> \\( a^2 \\pm 2ab + b^2 = (a \\pm b)^2 \\)</li><li><strong>Diferencia de Cuadrados:</strong> \\( a^2 - b^2 = (a - b)(a + b) \\)</li><li><strong>Trinomios de la forma \\( x^2 + bx + c \\):</strong> Buscar dos números que sumados den \\(b\\) y multiplicados den \\(c\\).</li><li><strong>Suma de Cubos:</strong> \\( a^3 + b^3 = (a + b)(a^2 - ab + b^2) \\)</li><li><strong>Diferencia de Cubos:</strong> \\( a^3 - b^3 = (a - b)(a^2 + ab + b^2) \\)</li><li><strong>Factorización por Agrupación:</strong> Agrupar términos para encontrar factores comunes en subgrupos.</li></ul>",
+    "tips": [
+      "Presta atención a los detalles en los enunciados y diagramas.",
+      "Recuerda revisar las fórmulas y conceptos clave relacionados antes de empezar.",
+      "Usa la explicación para entender tus errores y reforzar tu aprendizaje.",
+      "¡Mucha suerte en esta sección!"
+    ]
+  },
+  "ai-cat-1754865492583-3": {
+    "title": "Simplificación de Fracciones Algebraicas y Aplicaciones Complejas",
+    "key_concepts_html": "<p>Esta sección integra todos los conceptos previos de álgebra. Aquí aplicarás la <strong>factorización</strong> y los <strong>productos notables</strong> para <strong>simplificar fracciones algebraicas complejas</strong> y resolver <strong>problemas contextualizados</strong>.</p><ul><li>Para simplificar fracciones, recuerda que debes factorizar numerador y denominador y luego cancelar los factores comunes.</li><li>Ten en cuenta que <strong>una expresión no está definida</strong> cuando su denominador es cero.</li><li>Los problemas de aplicación requieren traducir situaciones a ecuaciones o expresiones, usando las herramientas algebraicas aprendidas. Practica la formulación cuidadosa de las expresiones antes de resolver.</li></ul>",
+    "tips": [
+      "Presta atención a los detalles en los enunciados y diagramas.",
+      "Recuerda revisar las fórmulas y conceptos clave relacionados antes de empezar.",
+      "Usa la explicación para entender tus errores y reforzar tu aprendizaje.",
+      "¡Mucha suerte en esta sección!"
+    ]
+  }
+};
+        const allProblemsData = [
+  {
+    "correct": 3,
+    "explanation": "<ol><li>El antecesor de un número \\(k\\) se expresa como \\(k - 1\\).</li><li>El opuesto aditivo de uno es \\(-1\\).</li><li>La suma entre el antecesor de \\(k\\) y el opuesto aditivo de uno es \\((k - 1) + (-1) = k - 1 - 1 = k - 2\\).</li><li>La mitad de esta suma se obtiene dividiendo la expresión por \\(2\\): \\(\\frac{k - 2}{2}\\).</li><li>Esta expresión puede reescribirse como \\(\\frac{k}{2} - \\frac{2}{2} = \\frac{k}{2} - 1\\).</li></ol>",
+    "options": [
+      {
+        "text": "\\(\\frac{k}{2} + 1\\)"
+      },
+      {
+        "text": "\\(\\frac{k - 1}{2} - 1\\)"
+      },
+      {
+        "text": "\\(\\frac{k - 1}{2}\\)"
+      },
+      {
+        "text": "\\(\\frac{k}{2} - 1\\)"
+      }
+    ],
+    "sourceFileName": "quiz_page_math_1.png",
+    "text": "¿Cuál de las siguientes expresiones representa la mitad de la suma entre el antecesor de \\(k\\) y el opuesto aditivo de uno?",
+    "originalQuestionNumber": "22",
+    "internalId": "q-1754864318809-0.2730421248569683",
+    "id": "q-ai-cat-1754865492583-0-0"
+  },
+  {
+    "correct": 1,
+    "explanation": "<ol><li>Primero, identificamos el \"cubo de un número \\(p\\)\", que se expresa como \\(p^3\\).</li><li>Luego, determinamos \"el cuadrado del cubo de un número \\(p\\)\", que se expresa como \\((p^3)^2\\). Utilizando las propiedades de los exponentes, esto se simplifica a \\(p^{3 \\times 2} = p^6\\).</li><li>A continuación, encontramos \"la cuarta parte del mismo número \\(p\\)\". Esto puede expresarse como \\(\\frac{p}{4}\\) o, en notación de potencias, como \\(p \\cdot 2^{-2}\\) (ya que \\(2^{-2} = \\frac{1}{2^2} = \\frac{1}{4}\\)).</li><li>Finalmente, la frase \"disminuido en\" indica una resta. Por lo tanto, la expresión completa es \\(p^6 - p \\cdot 2^{-2}\\).</li><li>Observando las opciones, notamos que la opción B es \\(p(p^5 - 2^{-2})\\). Al distribuir \\(p\\) en esta expresión, obtenemos \\(p \\cdot p^5 - p \\cdot 2^{-2} = p^{1+5} - p \\cdot 2^{-2} = p^6 - p \\cdot 2^{-2}\\), que coincide con nuestra expresión derivada.</li></ol>",
+    "options": [
+      {
+        "text": "\\(p(p^4 - 2^{-2})\\)"
+      },
+      {
+        "text": "\\(p(p^5 - 2^{-2})\\)"
+      },
+      {
+        "text": "\\(p(p^5 - 2^{-1})\\)"
+      },
+      {
+        "text": "\\(p(p^5 - p^{-2})\\)"
+      }
+    ],
+    "sourceFileName": "quiz_page_math_1.png",
+    "text": "¿Cuál de las siguientes expresiones representa a “el cuadrado del cubo de un número \\(p\\), disminuido en la cuarta parte del mismo número”?",
+    "originalQuestionNumber": "23",
+    "internalId": "q-1754864318809-0.2678740994811786",
+    "id": "q-ai-cat-1754865492583-0-1"
+  },
+  {
+    "correct": 3,
+    "explanation": "<ol><li>El objetivo es encontrar una expresión equivalente a \\(a^2 + a + 1\\).</li><li>Expanda cada una de las opciones para ver cuál coincide con la expresión dada.</li><li>Opción A: \\((a + 1)^2 = a^2 + 2a + 1\\). No es equivalente.</li><li>Opción B: \\((a - 1)^2 = a^2 - 2a + 1\\). No es equivalente.</li><li>Opción C: \\((a + 1)^2 - 1 = (a^2 + 2a + 1) - 1 = a^2 + 2a\\). No es equivalente.</li><li>Opción D: \\(\\left(a + \\frac{1}{2}\\right)^2 + \\frac{3}{4}\\).</li><li>Primero, desarrolle el binomio al cuadrado: \\(\\left(a + \\frac{1}{2}\\right)^2 = a^2 + 2 \\cdot a \\cdot \\frac{1}{2} + \\left(\\frac{1}{2}\\right)^2 = a^2 + a + \\frac{1}{4}\\).</li><li>Luego, sume el término \\(\\frac{3}{4}\\) a este resultado: \\(a^2 + a + \\frac{1}{4} + \\frac{3}{4}\\).</li><li>Combine los términos constantes: \\(\\frac{1}{4} + \\frac{3}{4} = \\frac{4}{4} = 1\\).</li><li>Por lo tanto, la expresión se convierte en \\(a^2 + a + 1\\), que es idéntica a la expresión original.</li><li>La opción D es la correcta.</li></ol>",
+    "options": [
+      {
+        "text": "\\((a + 1)^2\\)"
+      },
+      {
+        "text": "\\((a - 1)^2\\)"
+      },
+      {
+        "text": "\\((a + 1)^2 - 1\\)"
+      },
+      {
+        "text": "\\(\\left(a + \\frac{1}{2}\\right)^2 + \\frac{3}{4}\\)"
+      }
+    ],
+    "sourceFileName": "image.png",
+    "text": "¿Cuál de las siguientes expresiones es equivalente a la expresión \\(a^2 + a + 1\\)?",
+    "originalQuestionNumber": "2",
+    "internalId": "q-1754865127125-0.2575594634775763",
+    "id": "q-ai-cat-1754865492583-0-2"
+  },
+  {
+    "correct": 3,
+    "explanation": "<ol><li>La expresión dada es \\((x - y)^{10} - (y - x)^{10}\\).</li><li>Observe que \\((y - x)\\) es igual a \\(-(x - y)\\).</li><li>Como el exponente es \\(10\\), que es un número par, tenemos que \\((-(x - y))^{10} = (x - y)^{10}\\).</li><li>Sustituyendo esto en la expresión original, obtenemos \\((x - y)^{10} - (x - y)^{10}\\).</li><li>Esto simplifica a \\(0\\).</li><li>Los valores específicos de \\(x = 5\\) e \\(y = 1\\) no cambian este resultado, ya que la base \\((x-y)\\) no es cero (\\(5-1=4\\)).</li></ol>",
+    "options": [
+      {
+        "text": "1"
+      },
+      {
+        "text": "6"
+      },
+      {
+        "text": "7"
+      },
+      {
+        "text": "0"
+      }
+    ],
+    "sourceFileName": "image_1.png",
+    "text": "¿Cuál es el valor de la expresión \\((x - y)^{10} - (y - x)^{10}\\) para \\(x = 5\\) e \\(y = 1\\)?",
+    "originalQuestionNumber": "14",
+    "internalId": "q-1754864311573-0.8360545135249572",
+    "id": "q-ai-cat-1754865492583-0-3"
+  },
+  {
+    "correct": 2,
+    "explanation": "<ol><li>El objetivo es evaluar la expresión \\((a + b)^3 - 2b(3a^2 + b^2)\\) para \\(a = 11\\) y \\(b = 10\\).</li><li>Simplifique la expresión algebraica antes de sustituir los valores.</li><li>Expanda el primer término usando la fórmula del binomio al cubo: \\((a + b)^3 = a^3 + 3a^2b + 3ab^2 + b^3\\).</li><li>Expanda el segundo término: \\(2b(3a^2 + b^2) = 6a^2b + 2b^3\\).</li><li>Ahora, sustituya estas expansiones en la expresión original y realice la resta: \\((a^3 + 3a^2b + 3ab^2 + b^3) - (6a^2b + 2b^3)\\).</li><li>Distribuya el signo negativo: \\(a^3 + 3a^2b + 3ab^2 + b^3 - 6a^2b - 2b^3\\).</li><li>Agrupe y combine términos semejantes: \\(a^3 + (3a^2b - 6a^2b) + 3ab^2 + (b^3 - 2b^3) = a^3 - 3a^2b + 3ab^2 - b^3\\).</li><li>Reconozca que la expresión simplificada \\(a^3 - 3a^2b + 3ab^2 - b^3\\) es la expansión de otro binomio al cubo: \\((a - b)^3\\).</li><li>Ahora, sustituya los valores dados \\(a = 11\\) y \\(b = 10\\) en la expresión simplificada \\((a - b)^3\\).</li><li>Realice la resta: \\((11 - 10)^3 = (1)^3\\).</li><li>Calcule el resultado: \\((1)^3 = 1\\).</li><li>Por lo tanto, la respuesta correcta es \\(1\\).</li></ol>",
+    "options": [
+      {
+        "text": "0"
+      },
+      {
+        "text": "12"
+      },
+      {
+        "text": "1"
+      },
+      {
+        "text": "\\(\\sqrt{2}\\)"
+      }
+    ],
+    "sourceFileName": "image.png",
+    "text": "Al evaluar la expresión \\((a + b)^3 - 2b(3a^2 + b^2)\\) para \\(a = 11\\) y \\(b = 10\\) se obtiene:",
+    "originalQuestionNumber": "3",
+    "internalId": "q-1754865127125-0.2724314423997698",
+    "id": "q-ai-cat-1754865492583-0-4"
+  },
+  {
+    "correct": 3,
+    "explanation": "<ol><li>La expresión es \\((2x - 3y)^2\\), que es un binomio al cuadrado de la forma \\((a - b)^2\\).</li><li>La fórmula para un binomio al cuadrado es \\((a - b)^2 = a^2 - 2ab + b^2\\).</li><li>Identificamos \\(a = 2x\\) y \\(b = 3y\\).</li><li>Sustituimos estos valores en la fórmula: \\((2x)^2 - 2(2x)(3y) + (3y)^2\\).</li><li>Calculamos cada término: \\((2x)^2 = 4x^2\\), \\(2(2x)(3y) = 12xy\\) y \\((3y)^2 = 9y^2\\).</li><li>Juntando los términos, obtenemos \\(4x^2 - 12xy + 9y^2\\).</li></ol>",
+    "options": [
+      {
+        "text": "\\(4x^2 + 12xy + 9y^2\\)"
+      },
+      {
+        "text": "\\(4x^2 - 12xy - 9y^2\\)"
+      },
+      {
+        "text": "\\(4x^2 + 12xy - 9y^2\\)"
+      },
+      {
+        "text": "\\(4x^2 - 12xy + 9y^2\\)"
+      }
+    ],
+    "sourceFileName": "quiz_page_1.png",
+    "text": "\\((2x - 3y)^2 =\\)",
+    "originalQuestionNumber": "6",
+    "internalId": "q-1754864314430-0.20772280670362886",
+    "id": "q-ai-cat-1754865492583-1-0"
+  },
+  {
+    "correct": 0,
+    "explanation": "<ol><li>Aplicar la fórmula del binomio al cuadrado: `\\((A - B)^2 = A^2 - 2AB + B^2\\)`.</li><li>Identificar `\\(A = \\frac{2}{3}a\\)` y `\\(B = \\frac{3}{4}b\\)`.</li><li>Calcular `\\(A^2 = \\left(\\frac{2}{3}a\\right)^2 = \\frac{4}{9}a^2\\)`.</li><li>Calcular `\\(B^2 = \\left(\\frac{3}{4}b\\right)^2 = \\frac{9}{16}b^2\\)`.</li><li>Calcular `\\(2AB = 2 \\cdot \\frac{2}{3}a \\cdot \\frac{3}{4}b = \\frac{12}{12}ab = ab\\)`.</li><li>Sustituir los valores en la fórmula: `\\(\\left(\\frac{2}{3}a - \\frac{3}{4}b\\right)^2 = \\frac{4}{9}a^2 - ab + \\frac{9}{16}b^2\\)`.</li></ol>",
+    "options": [
+      {
+        "text": "`\\(\\frac{4}{9}a^2 - ab + \\frac{9}{16}b^2\\)`"
+      },
+      {
+        "text": "`\\(\\frac{4}{9}a^2 - \\frac{1}{2}ab + \\frac{9}{16}b^2\\)`"
+      },
+      {
+        "text": "`\\(\\frac{4}{9}a^2 + ab - \\frac{9}{16}b^2\\)`"
+      },
+      {
+        "text": "`\\(\\frac{4}{9}a^2 + \\frac{1}{2}ab + \\frac{9}{16}b^2\\)`"
+      }
+    ],
+    "sourceFileName": "image.png",
+    "text": "`\\(\\left(\\frac{2}{3}a - \\frac{3}{4}b\\right)^2 =\\)`",
+    "originalQuestionNumber": "11",
+    "internalId": "q-1754864315556-0.07439389756594661",
+    "id": "q-ai-cat-1754865492583-1-1"
+  },
+  {
+    "correct": 0,
+    "explanation": "<ol><li>Primero, expandimos el binomio al cuadrado: \\((y - 2)^2 = y^2 - 2(y)(2) + 2^2 = y^2 - 4y + 4\\).</li><li>Luego, multiplicamos el resultado por \\(y\\): \\(y(y^2 - 4y + 4) = y^3 - 4y^2 + 4y\\).</li><li>Sustituimos esta expresión en la original: \\(2 - (y^3 - 4y^2 + 4y)\\).</li><li>Distribuimos el signo negativo: \\(2 - y^3 + 4y^2 - 4y\\).</li><li>Reorganizamos los términos para obtener: \\(-y^3 + 4y^2 - 4y + 2\\).</li><li>Esta expresión coincide con la opción A, ya que \\(-(y^3 - 4y^2 + 4y - 2) = -y^3 + 4y^2 - 4y + 2\\).</li></ol>",
+    "options": [
+      {
+        "text": "\\(-(y^3 - 4y^2 + 4y - 2)\\)"
+      },
+      {
+        "text": "\\(-y^3 + 4y^2 + 4y + 2\\)"
+      },
+      {
+        "text": "\\(-y^3 + 6y^2 - 12y + 8\\)"
+      },
+      {
+        "text": "\\(-(y^3 - 4y^2 + 4y + 2)\\)"
+      }
+    ],
+    "sourceFileName": "quiz_page_1.png",
+    "text": "¿Cuál de las siguientes expresiones es equivalente a \\(2 - y(y - 2)^2\\) ?",
+    "originalQuestionNumber": "25",
+    "internalId": "q-1754864317047-0.5836956465934017",
+    "id": "q-ai-cat-1754865492583-1-2"
+  },
+  {
+    "correct": 0,
+    "explanation": "<ol><li>Primero, resolvemos la primera parte de la expresión: \\((2p - 4)(2p + 4)\\). Esto es una diferencia de cuadrados \\((a - b)(a + b) = a^2 - b^2\\).</li><li>Sustituyendo \\(a = 2p\\) y \\(b = 4\\), obtenemos \\((2p)^2 - 4^2 = 4p^2 - 16\\).</li><li>Luego, resolvemos la segunda parte de la expresión: \\((4p - 2)^2\\). Esto es un binomio al cuadrado \\((a - b)^2 = a^2 - 2ab + b^2\\).</li><li>Sustituyendo \\(a = 4p\\) y \\(b = 2\\), obtenemos \\((4p)^2 - 2(4p)(2) + 2^2 = 16p^2 - 16p + 4\\).</li><li>Ahora, restamos el segundo resultado del primero: \\((4p^2 - 16) - (16p^2 - 16p + 4)\\).</li><li>Distribuimos el signo negativo a todos los términos del segundo paréntesis: \\(4p^2 - 16 - 16p^2 + 16p - 4\\).</li><li>Agrupamos términos semejantes: \\((4p^2 - 16p^2) + 16p + (-16 - 4)\\).</li><li>Realizamos las sumas y restas: \\(-12p^2 + 16p - 20\\).</li><li>Reordenando los términos para coincidir con la opción, obtenemos \\(-12p^2 - 20 + 16p\\).</li></ol>",
+    "options": [
+      {
+        "text": "\\(-12p^2 - 20 + 16p\\)"
+      },
+      {
+        "text": "\\(12p^2 - 20 + 16p\\)"
+      },
+      {
+        "text": "\\(-12p^2 + 20 + 16p\\)"
+      },
+      {
+        "text": "\\(-12p^2 + 20 - 16p\\)"
+      }
+    ],
+    "sourceFileName": "quiz_page_1.png",
+    "text": "\\((2p - 4)(2p + 4) - (4p - 2)^2 =\\)",
+    "originalQuestionNumber": "7",
+    "internalId": "q-1754864314430-0.5126454012568625",
+    "id": "q-ai-cat-1754865492583-1-3"
+  },
+  {
+    "correct": 3,
+    "explanation": "<ol><li>La expresión dada es \\((4x - 2)^2 - (4x - 2)(4x + 2)\\).</li><li>Podemos factorizar el término común \\((4x - 2)\\): \\((4x - 2) \\left[ (4x - 2) - (4x + 2) \\right]\\).</li><li>Simplificamos la expresión dentro del corchete: \\((4x - 2 - 4x - 2) = -4\\).</li><li>Multiplicamos el factor común por el resultado del corchete: \\((4x - 2)(-4) = -16x + 8\\).</li><li>Reordenamos y factorizamos el resultado para que coincida con una de las opciones: \\(8 - 16x = 8(1 - 2x)\\).</li></ol>",
+    "options": [
+      {
+        "text": "\\(-4x\\)"
+      },
+      {
+        "text": "\\(4x + 2\\)"
+      },
+      {
+        "text": "\\(4(4x - 5)\\)"
+      },
+      {
+        "text": "\\(8(1 - 2x)\\)"
+      }
+    ],
+    "sourceFileName": "quiz_page.png",
+    "text": "Al simplificar \\((4x - 2)^2 - (4x - 2)(4x + 2)\\) se obtiene:",
+    "originalQuestionNumber": "18",
+    "internalId": "q-1754864317899-0.4626729149654508",
+    "id": "q-ai-cat-1754865492583-1-4"
+  },
+  {
+    "correct": 2,
+    "explanation": "<ol><li>Recordamos la identidad algebraica del binomio al cuadrado: \\((a - b)^2 = a^2 - 2ab + b^2\\).</li><li>Podemos reorganizar esta identidad como: \\((a - b)^2 = (a^2 + b^2) - 2ab\\).</li><li>Sustituimos los valores dados en el problema: \\(a^2 + b^2 = 36\\) y \\(ab = 12\\).</li><li>Entonces, \\((a - b)^2 = 36 - 2(12)\\).</li><li>Realizamos la multiplicación: \\(2 \\cdot 12 = 24\\).</li><li>Finalmente, realizamos la resta: \\(36 - 24 = 12\\).</li></ol>",
+    "options": [
+      {
+        "text": "\\(36\\)"
+      },
+      {
+        "text": "\\(24\\)"
+      },
+      {
+        "text": "\\(12\\)"
+      },
+      {
+        "text": "\\(15\\)"
+      }
+    ],
+    "sourceFileName": "quiz_page_1.png",
+    "text": "Si \\(ab = 12\\) y \\(a^2 + b^2 = 36\\) entonces el valor de \\((a - b)^2\\) es igual a:",
+    "originalQuestionNumber": "26",
+    "internalId": "q-1754864317047-0.7661785368292744",
+    "id": "q-ai-cat-1754865492583-1-5"
+  },
+  {
+    "correct": 3,
+    "explanation": "<ol><li>La expresión es \n        \\((x + y)^3 - (x - y)^3\\)\n        .</li><li>Podemos expandir cada término usando la fórmula del cubo de un binomio: \n        \\((A+B)^3 = A^3 + 3A^2B + 3AB^2 + B^3\\)\n        y \n        \\((A-B)^3 = A^3 - 3A^2B + 3AB^2 - B^3\\)\n        .</li><li>Entonces, \n        \\((x + y)^3 = x^3 + 3x^2y + 3xy^2 + y^3\\)\n        .</li><li>Y \n        \\((x - y)^3 = x^3 - 3x^2y + 3xy^2 - y^3\\)\n        .</li><li>Restamos la segunda expansión de la primera: \n        \\((x^3 + 3x^2y + 3xy^2 + y^3) - (x^3 - 3x^2y + 3xy^2 - y^3)\\)\n        .</li><li>Esto simplifica a: \n        \\(x^3 + 3x^2y + 3xy^2 + y^3 - x^3 + 3x^2y - 3xy^2 + y^3\\)\n        .</li><li>Agrupando términos semejantes: \n        \\((x^3 - x^3) + (3x^2y + 3x^2y) + (3xy^2 - 3xy^2) + (y^3 + y^3)\\)\n        .</li><li>El resultado es \n        \\(6x^2y + 2y^3\\)\n        .</li><li>Podemos factorizar \n        \\(2y\\)\n        de la expresión: \n        \\(2y(3x^2 + y^2)\\)\n        .</li><li>Al comparar con las opciones, ninguna de las opciones A, B o C coincide con \n        \\(2y(3x^2 + y^2)\\)\n        .</li></ol>",
+    "options": [
+      {
+        "text": "\\(x^2 - y^2\\)"
+      },
+      {
+        "text": "\\(x^3 - y^3 + 2x^2y - 2xy^2\\)"
+      },
+      {
+        "text": "\\(2y(3x^2 - y^2)\\)"
+      },
+      {
+        "text": "Ninguna de las anteriores"
+      }
+    ],
+    "sourceFileName": "image.png",
+    "text": "La expresión \n      \\((x + y)^3 - (x - y)^3\\)\n       equivale a:",
+    "originalQuestionNumber": "36",
+    "internalId": "q-1754864318441-0.1736887551637346",
+    "id": "q-ai-cat-1754865492583-1-6"
+  },
+  {
+    "correct": 0,
+    "explanation": "<ol><li>Para factorizar un trinomio de la forma general \\(ax^2 + bx + c\\), buscamos dos números que multiplicados den \\(c\\) y sumados den \\(b\\).</li><li>En este caso, para \\(x^2 + 6x + 5\\), necesitamos dos números que multiplicados den \\(5\\) y sumados den \\(6\\).</li><li>Los números son \\(5\\) y \\(1\\).</li><li>Por lo tanto, la factorización es \\((x + 5)(x + 1)\\).</li><li>Al expandir \\((x + 5)(x + 1)\\), obtenemos \\(x^2 + x + 5x + 5 = x^2 + 6x + 5\\), lo que confirma la opción A.</li></ol>",
+    "options": [
+      {
+        "text": "\\((x + 5)(x + 1)\\)"
+      },
+      {
+        "text": "\\((x - 5)(x + 1)\\)"
+      },
+      {
+        "text": "\\((x + 5)(x - 1)\\)"
+      },
+      {
+        "text": "\\((x - 5)(x - 1)\\)"
+      }
+    ],
+    "sourceFileName": "quiz_page_1.png",
+    "text": "\\(x^2 + 6x + 5 =\\)",
+    "originalQuestionNumber": "4",
+    "internalId": "q-1754864314430-0.43599719016659166",
+    "id": "q-ai-cat-1754865492583-2-0"
+  },
+  {
+    "correct": 1,
+    "explanation": "<ol><li>La expresión dada es \\(4x^2 - 12x + 9\\).</li><li>Podemos intentar factorizar esta expresión como un trinomio cuadrado perfecto, que tiene la forma \\((ax - b)^2 = a^2x^2 - 2abx + b^2\\).</li><li>En nuestro caso, \\(a^2x^2 = 4x^2\\), lo que implica que \\(ax = 2x\\) (o \\(a=2\\)).</li><li>También, \\(b^2 = 9\\), lo que implica que \\(b = 3\\) (o \\(b=-3\\)).</li><li>Verificamos el término central: \\(-2abx = -2(2)(3)x = -12x\\), lo cual coincide con la expresión dada.</li><li>Por lo tanto, \\(4x^2 - 12x + 9 = (2x - 3)^2\\).</li><li>Esto significa que \\((2x - 3)\\) es un factor de la expresión.</li></ol>",
+    "options": [
+      {
+        "text": "\\(x - 3\\)"
+      },
+      {
+        "text": "\\(2x - 3\\)"
+      },
+      {
+        "text": "\\(2x - 9\\)"
+      },
+      {
+        "text": "\\(2x + 3\\)"
+      }
+    ],
+    "sourceFileName": "image_1.png",
+    "text": "¿Cuál de las siguientes expresiones es factor de la expresión \\(4x^2 - 12x + 9\\)?",
+    "originalQuestionNumber": "16",
+    "internalId": "q-1754864311573-0.7108908517535656",
+    "id": "q-ai-cat-1754865492583-2-1"
+  },
+  {
+    "correct": 1,
+    "explanation": "<ol><li>Agrupamos los términos de la expresión: \\((a^2 + ab) + (ax + bx)\\).</li><li>Factorizamos el factor común de cada grupo: \\(a(a + b) + x(a + b)\\).</li><li>Ahora factorizamos el binomio común \\((a + b)\\): \\((a + b)(a + x)\\) o, equivalentemente, \\((a + x)(a + b)\\).</li><li>Este resultado coincide con la opción B.</li></ol>",
+    "options": [
+      {
+        "text": "\\(a(a + x)^2\\)"
+      },
+      {
+        "text": "\\((a + x)(a + b)\\)"
+      },
+      {
+        "text": "\\((a + x)(a + b - 1)\\)"
+      },
+      {
+        "text": "\\((a - x)(a + x)(a + b)\\)"
+      }
+    ],
+    "sourceFileName": "quiz_page.png",
+    "text": "\\(a^2 + ab + ax + bx =\\)",
+    "originalQuestionNumber": "20",
+    "internalId": "q-1754864317899-0.5963286934520543",
+    "id": "q-ai-cat-1754865492583-2-2"
+  },
+  {
+    "correct": 3,
+    "explanation": "<ol><li>Para factorizar la expresión \\(x^5 - x\\), primero se puede extraer el factor común \\(x\\).</li><li>Esto resulta en \\(x(x^4 - 1)\\).</li><li>La expresión dentro del paréntesis \\((x^4 - 1)\\) es una diferencia de cuadrados, que se puede escribir como \\((x^2)^2 - 1^2\\).</li><li>Aplicando la fórmula de la diferencia de cuadrados \\(a^2 - b^2 = (a - b)(a + b)\\), obtenemos \\((x^2 - 1)(x^2 + 1)\\).</li><li>De nuevo, la expresión \\((x^2 - 1)\\) es otra diferencia de cuadrados, que se puede factorizar como \\((x - 1)(x + 1)\\).</li><li>Combinando todos los factores, la factorización completa es \\(x(x - 1)(x + 1)(x^2 + 1)\\).</li><li>Reordenando los factores para que coincida con la opción D, tenemos \\(x(x^2 + 1)(x + 1)(x - 1)\\).</li></ol>",
+    "options": [
+      {
+        "text": "\\((x^6 - x)x^{-1}\\)"
+      },
+      {
+        "text": "\\((x^2 - 1)(x^3 + 1)\\)"
+      },
+      {
+        "text": "\\((x^2 + 1)(x^3 - 1)\\)"
+      },
+      {
+        "text": "\\(x(x^2 + 1)(x + 1)(x - 1)\\)"
+      }
+    ],
+    "sourceFileName": "quiz_page_1.png",
+    "text": "Una factorización para \\(x^5 - x\\) es",
+    "originalQuestionNumber": "5",
+    "internalId": "q-1754864314430-0.15343945876877196",
+    "id": "q-ai-cat-1754865492583-2-3"
+  },
+  {
+    "correct": 1,
+    "explanation": "<ol><li>Agrupar los términos: `a^2 - b^2 - a - b = (a^2 - b^2) - (a + b)`.</li><li>Factorizar la diferencia de cuadrados: `(a^2 - b^2) = (a - b)(a + b)`.</li><li>Sustituir y factorizar el término común `(a + b)`: `(a - b)(a + b) - (a + b) = (a + b)((a - b) - 1) = (a + b)(a - b - 1)`.</li></ol>",
+    "options": [
+      {
+        "text": "`\\((a - b)(a^2 + b^2)\\)`"
+      },
+      {
+        "text": "`\\((a + b)(a - b - 1)\\)`"
+      },
+      {
+        "text": "`\\((a - b)(a - b - 1)\\)`"
+      },
+      {
+        "text": "`\\((a + b)(a - b + 1)\\)`"
+      }
+    ],
+    "sourceFileName": "image.png",
+    "text": "Al factorizar `\\(a^2 - b^2 - a - b\\)` se obtiene",
+    "originalQuestionNumber": "9",
+    "internalId": "q-1754864315556-0.3465109297436676",
+    "id": "q-ai-cat-1754865492583-2-4"
+  },
+  {
+    "correct": 1,
+    "explanation": "<ol><li>Según el Teorema del Factor, si `\\((k - 1)\\)` es un factor de una expresión, entonces sustituir `\\(k = 1\\)` en la expresión debe dar como resultado cero.</li><li>Evaluar la opción A: `\\(1^2 + 1 - 8 = -6 \\neq 0\\)`.</li><li>Evaluar la opción B: `\\(1^2 - 2(1) + 1 = 1 - 2 + 1 = 0\\)`. Esta es la expresión correcta.</li><li>Evaluar la opción C: `\\(1^2 - 1 + 2 = 2 \\neq 0\\)`.</li><li>Evaluar la opción D: `\\(1^2 - 2(1) + 4 = 3 \\neq 0\\)`.</li><li>Además, `\\(k^2 - 2k + 1\\)` es un trinomio cuadrado perfecto que se factoriza como `\\((k - 1)^2\\)`, lo que confirma que `\\((k - 1)\\)` es un factor.</li></ol>",
+    "options": [
+      {
+        "text": "`\\(k^2 + k - 8\\)`"
+      },
+      {
+        "text": "`\\(k^2 - 2k + 1\\)`"
+      },
+      {
+        "text": "`\\(k^2 - k + 2\\)`"
+      },
+      {
+        "text": "`\\(k^2 - 2k + 4\\)`"
+      }
+    ],
+    "sourceFileName": "image.png",
+    "text": "¿Cuál de las siguientes expresiones tiene como factor a `\\(k - 1\\)`?",
+    "originalQuestionNumber": "12",
+    "internalId": "q-1754864315556-0.8125903009493869",
+    "id": "q-ai-cat-1754865492583-2-5"
+  },
+  {
+    "correct": 1,
+    "explanation": "<ol><li>Para que \\(m - 8\\) sea un factor de una expresión, al sustituir \\(m = 8\\) en la expresión, el resultado debe ser \\(0\\) (Teorema del Resto).</li><li>Evaluamos cada opción con \\(m = 8\\):</li><li>A) \\(m^2 + m - 50 = (8)^2 + 8 - 50 = 64 + 8 - 50 = 72 - 50 = 22\\). No es \\(0\\).</li><li>B) \\(m^2 - m - 56 = (8)^2 - 8 - 56 = 64 - 8 - 56 = 56 - 56 = 0\\). Es \\(0\\).</li><li>C) \\(m^2 + m + 56 = (8)^2 + 8 + 56 = 64 + 8 + 56 = 128\\). No es \\(0\\).</li><li>D) \\(m^2 + m - 56 = (8)^2 + 8 - 56 = 64 + 8 - 56 = 72 - 56 = 16\\). No es \\(0\\).</li><li>Por lo tanto, \\(m - 8\\) es factor de la expresión \\(m^2 - m - 56\\).</li></ol>",
+    "options": [
+      {
+        "text": "\\(m^2 + m - 50\\)"
+      },
+      {
+        "text": "\\(m^2 - m - 56\\)"
+      },
+      {
+        "text": "\\(m^2 + m + 56\\)"
+      },
+      {
+        "text": "\\(m^2 + m - 56\\)"
+      }
+    ],
+    "sourceFileName": "image_1.png",
+    "text": "\\(m - 8\\) es factor de la expresión:",
+    "originalQuestionNumber": "15",
+    "internalId": "q-1754864311573-0.8710322700593489",
+    "id": "q-ai-cat-1754865492583-2-6"
+  },
+  {
+    "correct": 0,
+    "explanation": "<ol><li>La expresión dada es \n        \\(x^3 - y^3 + x - y\\)\n        .</li><li>Podemos factorizar \n        \\(x^3 - y^3\\)\n        usando la fórmula de la diferencia de cubos: \n        \\(x^3 - y^3 = (x - y)(x^2 + xy + y^2)\\)\n        .</li><li>Sustituyendo esto en la expresión original, obtenemos: \n        \\((x - y)(x^2 + xy + y^2) + (x - y)\\)\n        .</li><li>Observamos que \n        \\((x - y)\\)\n        es un factor común en ambos términos.</li><li>Factorizamos \n        \\((x - y)\\)\n        : \n        \\((x - y)((x^2 + xy + y^2) + 1)\\)\n        .</li><li>Así, la expresión equivalente es \n        \\((x - y)(x^2 + xy + y^2 + 1)\\)\n        .</li></ol>",
+    "options": [
+      {
+        "text": "\\((x - y)(x^2 + y^2 + xy + 1)\\)"
+      },
+      {
+        "text": "\\((x^2 - y^2)(x - y)\\)"
+      },
+      {
+        "text": "\\(xy(x - y)(x + y)\\)"
+      },
+      {
+        "text": "\\((x - y)(x + y + 1)^2\\)"
+      }
+    ],
+    "sourceFileName": "image.png",
+    "text": "La expresión \n      \\(x^3 - y^3 + x - y\\)\n       equivale a:",
+    "originalQuestionNumber": "35",
+    "internalId": "q-1754864318441-0.640633868499611",
+    "id": "q-ai-cat-1754865492583-2-7"
+  },
+  {
+    "correct": 1,
+    "explanation": "<ol><li>Factorizar el numerador usando la diferencia de cuadrados: `\\(x^2 - 16 = (x - 4)(x + 4)\\)`.</li><li>Factorizar el denominador usando el trinomio cuadrado perfecto: `\\(x^2 + 8x + 16 = (x + 4)^2\\)`.</li><li>Simplificar la expresión: `\\[\\frac{(x - 4)(x + 4)}{(x + 4)^2} = \\frac{x - 4}{x + 4}\\]`.</li></ol>",
+    "options": [
+      {
+        "text": "`\\(\\frac{x+4}{x-4}\\)`"
+      },
+      {
+        "text": "`\\(\\frac{x-4}{x+4}\\)`"
+      },
+      {
+        "text": "`\\(\\frac{x-2}{x+4}\\)`"
+      },
+      {
+        "text": "`\\(1 - \\frac{8}{x+4}\\)`"
+      }
+    ],
+    "sourceFileName": "image.png",
+    "text": "La expresión `\\[\\frac{x^2 - 16}{x^2 + 8x + 16}\\]` es equivalente a:",
+    "originalQuestionNumber": "10",
+    "internalId": "q-1754864315556-0.022418955681973607",
+    "id": "q-ai-cat-1754865492583-3-0"
+  },
+  {
+    "correct": 3,
+    "explanation": "<ol><li>Simplificar la expresión algebraica: La expresión es \\(\\frac{(x^2-y^2)(x+y)}{(x+y)^2}\\).</li><li>Aplicar la diferencia de cuadrados: Sabemos que \\(x^2 - y^2 = (x-y)(x+y)\\). Sustituyendo esto en el numerador, obtenemos \\(\\frac{(x-y)(x+y)(x+y)}{(x+y)^2}\\).</li><li>Reescribir el numerador: El numerador se convierte en \\((x-y)(x+y)^2\\).</li><li>Cancelar términos comunes: La expresión simplificada es \\(\\frac{(x-y)(x+y)^2}{(x+y)^2}\\). Asumiendo que \\(x+y \\neq 0\\), podemos cancelar \\((x+y)^2\\), resultando en x-y.</li><li>Sustituir los valores dados: Se nos dan x = 1999 e y = 1998.</li><li>Calcular el resultado: Sustituyendo estos valores en la expresión simplificada, obtenemos 1999 - 1998 = 1.</li></ol>",
+    "options": [
+      {
+        "text": "\\(1998^2 - 1\\)"
+      },
+      {
+        "text": "\\(0\\)"
+      },
+      {
+        "text": "\\(1999^2 - 1998^2\\)"
+      },
+      {
+        "text": "\\(1\\)"
+      }
+    ],
+    "sourceFileName": "image.png",
+    "text": "La expresión \\(\\frac{(x^2-y^2)(x+y)}{(x+y)^2}\\) para los valores \\(x = 1999\\) e \\(y = 1998\\) es igual a:",
+    "originalQuestionNumber": "29",
+    "internalId": "q-1754864315778-0.4123564552090656",
+    "id": "q-ai-cat-1754865492583-3-1"
+  },
+  {
+    "correct": 3,
+    "explanation": "<ol><li>El área de un rectángulo se calcula multiplicando el ancho por el largo.</li><li>El ancho es \n        \\((a + b) \\, \\text{m}\\)\n        y el largo es \n        \\(((a - b)^2 + ab) \\, \\text{m}\\)\n        .</li><li>Primero, simplificamos el largo: \n        \\((a - b)^2 + ab = a^2 - 2ab + b^2 + ab = a^2 - ab + b^2\\)\n        .</li><li>Ahora, multiplicamos el ancho por el largo: \n        \\((a + b)(a^2 - ab + b^2)\\)\n        .</li><li>Esta expresión es la fórmula de la suma de cubos: \n        \\(a^3 + b^3\\)\n        . Así que el área es \n        \\((a^3 + b^3) \\, \\text{m}^2\\)\n        .</li><li>Para convertir de metros cuadrados a centímetros cuadrados, multiplicamos por \n        \\((100 \\, \\text{cm/m})^2 = 10.000 \\, \\text{cm}^2/\\text{m}^2\\)\n        .</li><li>Por lo tanto, el área en centímetros cuadrados es \n        \\((a^3 + b^3) \\cdot 10.000 \\, \\text{cm}^2\\)\n        .</li></ol>",
+    "options": [
+      {
+        "text": "\\(a^3 + b^3\\)"
+      },
+      {
+        "text": "\\((a^3 + b^3) \\cdot 100\\)"
+      },
+      {
+        "text": "\\((a^3 - b^3) \\cdot 10.000\\)"
+      },
+      {
+        "text": "\\((b^3 + a^3) \\cdot 10.000\\)"
+      }
+    ],
+    "sourceFileName": "image.png",
+    "text": "Un rectángulo tiene un ancho de valor: \n      \\((a + b)\\)\n       metros y un largo de valor: \n      \\(((a - b)^2 + ab)\\)\n       metros, con \n      \\(a > b\\)\n      . ¿Cuál de las siguientes expresiones representa el área de dicho rectángulo en \n      \\(\\text{cm}^2\\)\n      ?",
+    "originalQuestionNumber": "34",
+    "internalId": "q-1754864318441-0.29412137912507363",
+    "id": "q-ai-cat-1754865492583-3-2"
+  },
+  {
+    "correct": 2,
+    "explanation": "<ol><li>El área de una parcela rectangular se calcula como el producto de sus dos lados.</li><li>Se nos da el área: \n        \\((27a^3 + 8b^3) \\, \\text{m}^2\\)\n        y la medida de un lado: \n        \\((3a + 2b) \\, \\text{m}\\)\n        .</li><li>Para encontrar la medida del otro lado, dividimos el área entre la medida del lado conocido: \n        \\(\\frac{27a^3 + 8b^3}{3a + 2b}\\)\n        .</li><li>Reconocemos el numerador como una suma de cubos. Podemos reescribirlo como \n        \\((3a)^3 + (2b)^3\\)\n        .</li><li>La fórmula para la suma de cubos es \n        \\(A^3 + B^3 = (A+B)(A^2 - AB + B^2)\\)\n        .</li><li>Aplicando esta fórmula con \n        \\(A = 3a\\)\n        y \n        \\(B = 2b\\)\n        , obtenemos: \n        \\((3a)^3 + (2b)^3 = (3a + 2b)((3a)^2 - (3a)(2b) + (2b)^2)\\)\n        .</li><li>Esto simplifica a: \n        \\((3a + 2b)(9a^2 - 6ab + 4b^2)\\)\n        .</li><li>Ahora, realizamos la división: \n        \\(\\frac{(3a + 2b)(9a^2 - 6ab + 4b^2)}{3a + 2b} = 9a^2 - 6ab + 4b^2\\)\n        .</li><li>Por lo tanto, la medida del otro lado es \n        \\(9a^2 - 6ab + 4b^2 \\, \\text{m}\\)\n        .</li></ol>",
+    "options": [
+      {
+        "text": "\\(9a^2 + 6ab - 4b^2\\)"
+      },
+      {
+        "text": "\\(3(3a^2 - 2ab + 2b^2)\\)"
+      },
+      {
+        "text": "\\(9a^2 - 6ab + 4b^2\\)"
+      },
+      {
+        "text": "\\((3a - 2b)^2\\)"
+      }
+    ],
+    "sourceFileName": "image.png",
+    "text": "Un parcela rectangular tiene un área de \n      \\((27a^3 + 8b^3) \\, \\text{m}^2\\)\n      . Si se sabe que uno de los lados mide \n      \\((3a + 2b) \\, \\text{m}\\)\n      , ¿cuál de las siguientes expresiones representa la medida del otro lado de la parcela, en metros?",
+    "originalQuestionNumber": "37",
+    "internalId": "q-1754864318441-0.1761947183866046",
+    "id": "q-ai-cat-1754865492583-3-3"
+  },
+  {
+    "correct": 3,
+    "explanation": "<ol><li>El objetivo es simplificar la expresión algebraica dada y encontrar los valores de \\(x\\) e \\(y\\) para los cuales la expresión es igual a \\(1\\).</li><li>Primero, identifique los patrones algebraicos en el numerador y el denominador. El término \\((x^2 + y^2 + 2xy)\\) es una identidad notable, específicamente el cuadrado de un binomio: \\((x + y)^2\\).</li><li>El término \\((x^3 - y^3)\\) es una diferencia de cubos, que se factoriza como \\((x - y)(x^2 + xy + y^2)\\).</li><li>Sustituya estas identidades en la expresión original: \\[\\frac{(x + y)^3 (x - y)(x^2 + xy + y^2)}{(x + y)^2 (x - y)(x^2 + xy + y^2)}\\]</li><li>Cancele los términos comunes en el numerador y el denominador: \\((x - y)\\), \\((x^2 + xy + y^2)\\), y \\((x + y)^2\\).</li><li>La expresión simplificada resultante es \\((x + y)\\).</li><li>Dado que la expresión simplificada debe ser igual a \\(1\\), se tiene que \\(x + y = 1\\).</li><li>Ahora, verifique cuál de las opciones cumple con esta condición:<ul><li>A) \\(x = 1, y = 1 \\implies 1 + 1 = 2 \\ne 1\\)</li><li>B) \\(x = 1, y = 2 \\implies 1 + 2 = 3 \\ne 1\\)</li><li>C) \\(x = 0, y = 2 \\implies 0 + 2 = 2 \\ne 1\\)</li><li>D) \\(x = 1, y = 0 \\implies 1 + 0 = 1\\)</li></ul></li><li>La opción D es la única que satisface la condición.</li></ol>",
+    "options": [
+      {
+        "text": "\\(x = 1, y = 1\\)"
+      },
+      {
+        "text": "\\(x = 1, y = 2\\)"
+      },
+      {
+        "text": "\\(x = 0, y = 2\\)"
+      },
+      {
+        "text": "\\(x = 1, y = 0\\)"
+      }
+    ],
+    "sourceFileName": "image.png",
+    "text": "Un par de valores de \\(x\\) e \\(y\\) que cumplen que: \\[\\frac{(x + y)^3 (x^3 - y^3)}{(x^2 + y^2 + 2xy)(x - y)(x^2 + xy + y^2)} = 1\\] son",
+    "originalQuestionNumber": "1",
+    "internalId": "q-1754865127125-0.5287860530340194",
+    "id": "q-ai-cat-1754865492583-3-4"
+  }
+];
+        const categories = [
+  {
+    "id": "ai-cat-1754865492583-0",
+    "title": "Lenguaje Algebraico y Evaluación de Expresiones",
+    "description": "<p>Esta sección se enfoca en traducir situaciones del lenguaje común a <strong>expresiones algebraicas</strong> y en la correcta <strong>evaluación numérica</strong> de las mismas.</p><ul><li>Recuerda las definiciones: <ul><li>El <strong>antecesor</strong> de \\(k\\) es \\(k-1\\).</li><li>El <strong>sucesor</strong> de \\(k\\) es \\(k+1\\).</li><li>El <strong>opuesto aditivo</strong> de \\(k\\) es \\(-k\\).</li></ul></li><li>Presta atención a las propiedades de los exponentes, especialmente cómo afectan a los signos negativos: \\( (y-x)^n = (-1)^n (x-y)^n \\).</li><li>Para evaluar expresiones, sustituye los valores dados cuidadosamente.</li></ul>",
+    "summaryKey": "ai-cat-1754865492583-0",
+    "problem_ids": [
+      "q-ai-cat-1754865492583-0-0",
+      "q-ai-cat-1754865492583-0-1",
+      "q-ai-cat-1754865492583-0-2",
+      "q-ai-cat-1754865492583-0-3",
+      "q-ai-cat-1754865492583-0-4"
+    ]
+  },
+  {
+    "id": "ai-cat-1754865492583-1",
+    "title": "Productos Notables y Expansión",
+    "description": "<p>Esta categoría evalúa tu habilidad para reconocer y aplicar los <strong>productos notables</strong>, que son multiplicaciones algebraicas recurrentes con patrones específicos. Dominarlos agiliza la resolución de problemas y la simplificación de expresiones.</p><strong>Fórmulas Clave:</strong><ul><li><strong>Cuadrado de Binomio:</strong> \\( (a \\pm b)^2 = a^2 \\pm 2ab + b^2 \\)</li><li><strong>Suma por Diferencia:</strong> \\( (a + b)(a - b) = a^2 - b^2 \\)</li><li><strong>Cubo de Binomio:</strong> \\( (a \\pm b)^3 = a^3 \\pm 3a^2b + 3ab^2 \\pm b^3 \\)</li><li><strong>Producto de Binomios con Término Común:</strong> \\( (x + a)(x + b) = x^2 + (a+b)x + ab \\)</li></ul><p>Practica la expansión cuidadosa de expresiones combinadas y la identificación de identidades algebraicas.</p>",
+    "summaryKey": "ai-cat-1754865492583-1",
+    "problem_ids": [
+      "q-ai-cat-1754865492583-1-0",
+      "q-ai-cat-1754865492583-1-1",
+      "q-ai-cat-1754865492583-1-2",
+      "q-ai-cat-1754865492583-1-3",
+      "q-ai-cat-1754865492583-1-4",
+      "q-ai-cat-1754865492583-1-5",
+      "q-ai-cat-1754865492583-1-6"
+    ]
+  },
+  {
+    "id": "ai-cat-1754865492583-2",
+    "title": "Factorización de Expresiones Algebraicas",
+    "description": "<p>La <strong>factorización</strong> es el proceso inverso a la multiplicación de expresiones. Implica descomponer una expresión en un producto de factores más simples. Es fundamental para simplificar fracciones y resolver ecuaciones.</p><strong>Técnicas de Factorización:</strong><ul><li><strong>Factor Común:</strong> Extraer el factor común a todos los términos. Por ejemplo, \\( ax + ay = a(x + y) \\).</li><li><strong>Trinomio Cuadrado Perfecto:</strong> \\( a^2 \\pm 2ab + b^2 = (a \\pm b)^2 \\)</li><li><strong>Diferencia de Cuadrados:</strong> \\( a^2 - b^2 = (a - b)(a + b) \\)</li><li><strong>Trinomios de la forma \\( x^2 + bx + c \\):</strong> Buscar dos números que sumados den \\(b\\) y multiplicados den \\(c\\).</li><li><strong>Suma de Cubos:</strong> \\( a^3 + b^3 = (a + b)(a^2 - ab + b^2) \\)</li><li><strong>Diferencia de Cubos:</strong> \\( a^3 - b^3 = (a - b)(a^2 + ab + b^2) \\)</li><li><strong>Factorización por Agrupación:</strong> Agrupar términos para encontrar factores comunes en subgrupos.</li></ul>",
+    "summaryKey": "ai-cat-1754865492583-2",
+    "problem_ids": [
+      "q-ai-cat-1754865492583-2-0",
+      "q-ai-cat-1754865492583-2-1",
+      "q-ai-cat-1754865492583-2-2",
+      "q-ai-cat-1754865492583-2-3",
+      "q-ai-cat-1754865492583-2-4",
+      "q-ai-cat-1754865492583-2-5",
+      "q-ai-cat-1754865492583-2-6",
+      "q-ai-cat-1754865492583-2-7"
+    ]
+  },
+  {
+    "id": "ai-cat-1754865492583-3",
+    "title": "Simplificación de Fracciones Algebraicas y Aplicaciones Complejas",
+    "description": "<p>Esta sección integra todos los conceptos previos de álgebra. Aquí aplicarás la <strong>factorización</strong> y los <strong>productos notables</strong> para <strong>simplificar fracciones algebraicas complejas</strong> y resolver <strong>problemas contextualizados</strong>.</p><ul><li>Para simplificar fracciones, recuerda que debes factorizar numerador y denominador y luego cancelar los factores comunes.</li><li>Ten en cuenta que <strong>una expresión no está definida</strong> cuando su denominador es cero.</li><li>Los problemas de aplicación requieren traducir situaciones a ecuaciones o expresiones, usando las herramientas algebraicas aprendidas. Practica la formulación cuidadosa de las expresiones antes de resolver.</li></ul>",
+    "summaryKey": "ai-cat-1754865492583-3",
+    "problem_ids": [
+      "q-ai-cat-1754865492583-3-0",
+      "q-ai-cat-1754865492583-3-1",
+      "q-ai-cat-1754865492583-3-2",
+      "q-ai-cat-1754865492583-3-3",
+      "q-ai-cat-1754865492583-3-4"
+    ]
+  }
+];
+
+        const problemsById = {};
+        allProblemsData.forEach(p => { problemsById[p.id] = p; });
+        
+        let currentQuizProblems = [];
+        let currentCategory = null;
+        let completedCategories = JSON.parse(localStorage.getItem('completedQuizCategories')) || {};
+        let currentProblemIndex = 0;
+        let score = 0;
+        
+        const categorySelectionScreen = document.getElementById('category-selection-screen');
+        const categoryListEl = document.getElementById('category-list');
+        const overallProgressContainer = document.getElementById('overall-progress-container');
+        const overallScoreEl = document.getElementById('overall-score');
+        const showFinalResultsBtn = document.getElementById('show-final-results-btn');
+        const quizWrapperEl = document.getElementById('quiz-wrapper');
+        const summaryContainerEl = document.getElementById('summary-container');
+        const summaryContinueBtn = document.getElementById('summary-continue-btn');
+        const quizContainerEl = document.getElementById('quiz-container');
+        const headerEl = document.getElementById('problem-header');
+        const questionEl = document.getElementById('question-container');
+        const graphEl = document.getElementById('graph-container');
+        const optionsEl = document.getElementById('options-container');
+        const feedbackEl = document.getElementById('feedback-container');
+        const nextButton = document.getElementById('next-button');
+        const progressBar = document.getElementById('progress-bar');
+        const scoreCounterEl = document.getElementById('score-counter');
+        const finalScreenEl = document.getElementById('final-screen');
+        const backToMenuBtn = document.getElementById('back-to-menu-btn');
+
+        function renderCategoryScreen() {
+            categoryListEl.innerHTML = '';
+            let totalCompleted = 0;
+            let totalPossibleScore = 0;
+            let totalUserScore = 0;
+
+            categories.forEach(cat => {
+                const li = document.createElement('li');
+                li.className = 'category-item';
+                li.dataset.categoryId = cat.id;
+                
+                const catProgress = completedCategories[cat.id];
+                let progressHTML = '';
+                if(catProgress) {
+                    li.classList.add('completed');
+                    if (catProgress.total > 0) {
+                        progressHTML = `<div class="progress-info">Completado: ${catProgress.score}/${catProgress.total}</div>`;
+                    }
+                    totalCompleted++;
+                    totalUserScore += catProgress.score;
+                    totalPossibleScore += cat.problem_ids.length;
+                }
+
+                li.innerHTML = `<h3>${cat.title}</h3><p>${cat.description.replace(/<[^>]*>?/gm, '').substring(0, 100)}...</p>${progressHTML}`;
+                li.onclick = () => {
+                    if (!li.classList.contains('completed')) {
+                        startCategory(cat.id);
+                    }
+                };
+                categoryListEl.appendChild(li);
+            });
+
+            if (Object.keys(completedCategories).length > 0) {
+                overallProgressContainer.classList.remove('hidden');
+                overallScoreEl.textContent = `Puntaje total: ${totalUserScore} de ${totalPossibleScore} correctas. Secciones completadas: ${totalCompleted} de ${categories.length}.`;
+            } else {
+                 overallProgressContainer.classList.add('hidden');
+            }
+
+            if (totalCompleted === categories.length && categories.length > 0) {
+                showFinalResultsBtn.classList.remove('hidden');
+            } else {
+                showFinalResultsBtn.classList.add('hidden');
+            }
+
+            quizWrapperEl.classList.add('hidden');
+            categorySelectionScreen.classList.remove('hidden');
+        }
+
+        function startCategory(categoryId) {
+            currentCategory = categories.find(c => c.id === categoryId);
+            if (!currentCategory) return;
+            
+            categorySelectionScreen.classList.add('hidden');
+            quizWrapperEl.classList.remove('hidden');
+
+            currentQuizProblems = currentCategory.problem_ids.map(id => problemsById[id]);
+            currentProblemIndex = 0;
+            score = 0;
+            
+            showSummary(currentCategory.id);
+        }
+
+        function showSummary(summaryKey) {
+            const summary = summaries[summaryKey];
+            if (!summary) {
+                 summaryContinueBtn.onclick(); return;
+            }
+            
+            const summaryTitleEl = document.getElementById('summary-title');
+            const keyConceptsEl = document.getElementById('summary-key-concepts');
+            const tipsListEl = document.getElementById('summary-tips-list');
+    
+            summaryTitleEl.textContent = `Preparación para: ${summary.title}`;
+            keyConceptsEl.innerHTML = summary.key_concepts_html;
+            
+            tipsListEl.innerHTML = '';
+            summary.tips.forEach(tip => {
+                const li = document.createElement('li');
+                li.textContent = tip;
+                tipsListEl.appendChild(li);
+            });
+            
+            renderMath();
+            quizContainerEl.classList.add('hidden');
+            finalScreenEl.classList.add('hidden');
+            summaryContainerEl.classList.remove('hidden');
+        }
+
+        summaryContinueBtn.onclick = () => {
+            summaryContainerEl.classList.add('hidden');
+            if (currentQuizProblems && currentQuizProblems.length > 0) {
+                quizContainerEl.classList.remove('hidden');
+                renderProblem(currentProblemIndex);
+            } else {
+                endOfCategory();
+            }
+        };
+        
+        function renderProblem(index) {
+            optionsEl.innerHTML = '';
+            feedbackEl.style.display = 'none';
+            nextButton.classList.remove('visible');
+            graphEl.innerHTML = '';
+            optionsEl.className = '';
+
+            const problem = currentQuizProblems[index];
+            if (!problem) {
+                console.error("Could not find problem for index:", index, "in category:", currentCategory.title);
+                questionEl.innerHTML = "Error: No se pudo cargar la pregunta. Verifique que los datos sean correctos.";
+                return;
+            }
+
+            headerEl.textContent = `Pregunta ${index + 1} de ${currentQuizProblems.length}`;
+            questionEl.innerHTML = problem.text;
+            progressBar.style.width = `${((index) / currentQuizProblems.length) * 100}%`;
+            scoreCounterEl.textContent = `✅ Puntos: ${score}`;
+            
+            if (problem.diagram && problem.diagram.code) {
+                graphEl.style.display = 'block';
+                graphEl.innerHTML = problem.diagram.code;
+            } else {
+                graphEl.style.display = 'none';
+            }
+            
+            const optionsHaveDiagrams = problem.options.some(opt => opt.diagram && opt.diagram.code);
+
+            if (optionsHaveDiagrams) {
+                 optionsEl.className = 'options-grid-with-graphs';
+                 problem.options.forEach((opt, i) => createOptionBlock(opt, i));
+            } else {
+                 problem.options.forEach((opt, i) => createOptionButton(opt, i));
+            }
+            renderMath();
+        }
+        
+        function createOptionButton(option, index) {
+            const button = document.createElement('button');
+            button.className = 'option-button';
+            button.dataset.index = index;
+            button.innerHTML = `<span class="label">${String.fromCharCode(65 + index)})</span> <span class="value">${option.text || ''}</span>`;
+            button.onclick = handleOptionClick;
+            optionsEl.appendChild(button);
+        }
+        
+        function createOptionBlock(option, index) {
+            const optionBlock = document.createElement('div');
+            optionBlock.className = 'option-block-graph';
+            optionBlock.dataset.index = index;
+            optionBlock.onclick = handleOptionClick;
+            let diagramHTML = option.diagram ? `<div class="option-graph-canvas-container">${option.diagram.code}</div>` : '';
+            optionBlock.innerHTML = `<div class="label">${String.fromCharCode(65 + index)}) ${option.text || ''}</div> ${diagramHTML}`;
+            optionsEl.appendChild(optionBlock);
+        }
+
+        function handleOptionClick(event) {
+            const problem = currentQuizProblems[currentProblemIndex];
+            const selectedIndex = parseInt(event.currentTarget.dataset.index, 10);
+            const correctIndex = problem.correct;
+            
+            const correctButton = document.querySelector(`[data-index="${correctIndex}"]`);
+            if (correctButton) correctButton.classList.add('correct');
+            
+            let isAnswerCorrect = false;
+            const selectedButton = event.currentTarget;
+            if (selectedIndex === correctIndex) {
+                score++;
+                isAnswerCorrect = true;
+            } else {
+                selectedButton.classList.add('incorrect');
+            }
+            
+            scoreCounterEl.textContent = `✅ Puntos: ${score}`;
+            document.querySelectorAll('.option-button, .option-block-graph').forEach(btn => { btn.classList.add('disabled'); btn.onclick = null; });
+            progressBar.style.width = `${((currentProblemIndex + 1) / currentQuizProblems.length) * 100}%`;
+            
+            feedbackEl.className = isAnswerCorrect ? 'feedback-container correct' : 'feedback-container incorrect';
+            const feedbackTitle = isAnswerCorrect ? `<div id="feedback-title">${icons.check} Correcto</div>` : `<div id="feedback-title">${icons.x} Incorrecto</div>`;
+            feedbackEl.innerHTML = `${feedbackTitle}${problem.explanation}`;
+            
+            renderMath();
+            feedbackEl.style.display = 'block';
+            if (currentProblemIndex < currentQuizProblems.length - 1) { nextButton.textContent = 'Siguiente →'; } 
+            else { nextButton.textContent = 'Finalizar Sección'; }
+            nextButton.classList.add('visible');
+        }
+
+        nextButton.onclick = () => {
+            currentProblemIndex++;
+            if (currentProblemIndex < currentQuizProblems.length) {
+                renderProblem(currentProblemIndex);
+            } else {
+                endOfCategory();
+            }
+        };
+        
+        function endOfCategory() {
+            completedCategories[currentCategory.id] = {
+                score: score,
+                total: currentQuizProblems.length
+            };
+            localStorage.setItem('completedQuizCategories', JSON.stringify(completedCategories));
+            
+            quizContainerEl.classList.add('hidden');
+            finalScreenEl.classList.remove('hidden');
+
+            const percentage = currentQuizProblems.length > 0 ? Math.round((score / currentQuizProblems.length) * 100) : 100;
+            document.getElementById('final-title').textContent = `Sección Completada: ${currentCategory.title}`;
+            document.getElementById('final-message').textContent = currentQuizProblems.length > 0 ? `¡Gran trabajo! Has completado esta sección.` : `¡Concepto explorado! Ahora puedes continuar con la siguiente sección.`;
+            document.getElementById('final-score').textContent = currentQuizProblems.length > 0 ? `${score} / ${currentQuizProblems.length}` : '✔';
+            const finalPercentageEl = document.getElementById('final-percentage');
+            if (currentQuizProblems.length > 0) {
+                finalPercentageEl.textContent = `(${percentage}%)`;
+                finalPercentageEl.style.color = percentage >= 60 ? 'var(--success-color)' : 'var(--danger-color)';
+            } else {
+                finalPercentageEl.textContent = '';
+            }
+            backToMenuBtn.textContent = 'Volver al Menú';
+            backToMenuBtn.onclick = () => {
+                finalScreenEl.classList.add('hidden');
+                renderCategoryScreen();
+            };
+        }
+        
+        showFinalResultsBtn.onclick = () => {
+            categorySelectionScreen.classList.add('hidden');
+            quizWrapperEl.classList.remove('hidden');
+
+            summaryContainerEl.classList.add('hidden');
+            quizContainerEl.classList.add('hidden');
+            finalScreenEl.classList.remove('hidden');
+
+            let totalScore = 0;
+            let totalProblems = 0;
+            Object.values(completedCategories).forEach(cat => {
+                totalScore += cat.score;
+                if (cat.total > 0) {
+                    totalProblems += cat.total;
+                }
+            });
+
+            const percentage = totalProblems > 0 ? Math.round((totalScore / totalProblems) * 100) : 0;
+            document.getElementById('final-title').textContent = '¡Resumen Final del Desafío!';
+            document.getElementById('final-message').textContent = '¡Felicidades! Has completado todos los temas. Este es tu rendimiento general.';
+            document.getElementById('final-score').textContent = `${totalScore} / ${totalProblems}`;
+            const finalPercentageEl = document.getElementById('final-percentage');
+            finalPercentageEl.textContent = `(${percentage}%)`;
+            finalPercentageEl.style.color = percentage >= 60 ? 'var(--success-color)' : 'var(--danger-color)';
+            
+            backToMenuBtn.textContent = 'Reiniciar Desafío';
+            backToMenuBtn.onclick = () => {
+                localStorage.removeItem('completedQuizCategories');
+                window.location.reload();
+            };
+        };
+        
+        renderCategoryScreen();
+        renderMath();
+    });
+    </script>
+</body>
+</html>
+  
